@@ -1,0 +1,26 @@
+[project]
+name = "fin-worker"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+  "boto3==1.37.2",
+  "psycopg[binary]==3.2.5",
+  "pydantic-settings==2.8.1"
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest==8.3.5",
+  "ruff==0.9.10",
+  "mypy==1.15.0"
+]
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["worker"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

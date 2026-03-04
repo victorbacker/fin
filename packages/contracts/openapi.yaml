@@ -1,0 +1,992 @@
+openapi: 3.1.0
+info:
+  title: Fin API
+  version: 0.2.0
+servers:
+  - url: http://localhost:8000
+paths:
+  /health:
+    get:
+      operationId: healthCheck
+      responses:
+        '200':
+          description: ok
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+  /auth/register:
+    post:
+      operationId: register
+      responses:
+        '201':
+          description: created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+  /auth/login:
+    post:
+      operationId: login
+      responses:
+        '200':
+          description: success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+  /auth/logout:
+    post:
+      operationId: logout
+      responses:
+        '200':
+          description: success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MessageResponse'
+  /auth/me:
+    get:
+      operationId: me
+      responses:
+        '200':
+          description: success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CurrentUserResponse'
+  /admin/overview:
+    get:
+      operationId: adminOverview
+      responses:
+        '200':
+          description: success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminOverviewResponse'
+  /imports/presign:
+    post:
+      operationId: presignImport
+      responses:
+        '200':
+          description: success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PresignResponse'
+  /imports:
+    post:
+      operationId: createImport
+      responses:
+        '202':
+          description: accepted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StatementImportSummary'
+    get:
+      operationId: listImports
+      responses:
+        '200':
+          description: success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StatementImportListResponse'
+  /imports/{import_id}:
+    get:
+      operationId: getImport
+      responses:
+        '200':
+          description: success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StatementImportSummary'
+  /inbox/raw-transactions:
+    get:
+      operationId: listRawTransactions
+      responses:
+        '200':
+          description: success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RawTransactionListResponse'
+  /inbox/raw-transactions/{raw_id}:
+    patch:
+      operationId: updateRawTransaction
+      responses:
+        '200':
+          description: success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RawTransactionItem'
+    delete:
+      operationId: deleteRawTransaction
+      responses:
+        '200':
+          description: success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MessageResponse'
+  /inbox/raw-transactions/{raw_id}/classify:
+    post:
+      operationId: classifyRawTransaction
+      responses:
+        '200':
+          description: success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RawTransactionItem'
+  /inbox/save-classified:
+    post:
+      operationId: saveClassified
+      responses:
+        '200':
+          description: success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SaveClassifiedResponse'
+  /inbox/manual:
+    post:
+      operationId: createManualRawTransaction
+      responses:
+        '201':
+          description: created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RawTransactionItem'
+  /inbox/transactions:
+    get:
+      operationId: listTransactions
+      responses:
+        '200':
+          description: success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransactionListResponse'
+  /inbox/ledger/daily:
+    get:
+      operationId: listLedgerDaily
+      responses:
+        '200':
+          description: success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LedgerDailyResponse'
+  /inbox/analytics:
+    get:
+      operationId: listAnalytics
+      responses:
+        '200':
+          description: success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AnalyticsResponse'
+  /billing/plans:
+    get:
+      operationId: billingPlans
+      responses:
+        '200':
+          description: success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PlanListResponse'
+  /billing/subscription:
+    get:
+      operationId: billingOverview
+      responses:
+        '200':
+          description: success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BillingOverviewResponse'
+  /billing/checkout:
+    post:
+      operationId: billingCheckout
+      responses:
+        '200':
+          description: success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BillingCheckoutResponse'
+  /billing/events:
+    get:
+      operationId: billingEvents
+      responses:
+        '200':
+          description: success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BillingEventListResponse'
+  /pro/counterparties:
+    get:
+      operationId: listCounterparties
+      responses:
+        '200':
+          description: success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CounterpartyListResponse'
+    post:
+      operationId: createCounterparty
+      responses:
+        '201':
+          description: created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CounterpartyItem'
+  /pro/cost-centers:
+    get:
+      operationId: listCostCenters
+      responses:
+        '200':
+          description: success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CostCenterListResponse'
+    post:
+      operationId: createCostCenter
+      responses:
+        '201':
+          description: created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CostCenterItem'
+  /pro/reports/counterparties:
+    get:
+      operationId: proCounterpartyReport
+      responses:
+        '200':
+          description: success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProCounterpartyReportResponse'
+  /pro/reports/cost-centers:
+    get:
+      operationId: proCostCenterReport
+      responses:
+        '200':
+          description: success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProCostCenterReportResponse'
+  /mei/reports/monthly:
+    get:
+      operationId: meiMonthlyReport
+      responses:
+        '200':
+          description: success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MonthlyReportResponse'
+  /categories:
+    get:
+      operationId: listCategories
+      responses:
+        '200':
+          description: success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CategoryListResponse'
+    post:
+      operationId: createCategory
+      responses:
+        '201':
+          description: created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CategoryItem'
+  /categories/{category_id}:
+    patch:
+      operationId: updateCategory
+      responses:
+        '200':
+          description: success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CategoryItem'
+    delete:
+      operationId: deleteCategory
+      responses:
+        '200':
+          description: success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MessageResponse'
+  /rules:
+    get:
+      operationId: listRules
+      responses:
+        '200':
+          description: success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RuleListResponse'
+    post:
+      operationId: createRule
+      responses:
+        '201':
+          description: created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RuleItem'
+  /rules/{rule_id}:
+    patch:
+      operationId: updateRule
+      responses:
+        '200':
+          description: success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RuleItem'
+    delete:
+      operationId: deleteRule
+      responses:
+        '200':
+          description: success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MessageResponse'
+  /rules/test:
+    post:
+      operationId: testRule
+      responses:
+        '200':
+          description: success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RuleImpactResponse'
+  /rules/{rule_id}/test:
+    get:
+      operationId: testSavedRule
+      responses:
+        '200':
+          description: success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RuleImpactResponse'
+  /rules/apply-pending:
+    post:
+      operationId: applyPendingRules
+      responses:
+        '200':
+          description: success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApplyRulesResponse'
+  /admin/imports:
+    get:
+      operationId: adminListImports
+      responses:
+        '200':
+          description: success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StatementImportListResponse'
+  /admin/imports/{import_id}:
+    get:
+      operationId: adminGetImport
+      responses:
+        '200':
+          description: success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StatementImportSummary'
+  /admin/imports/{import_id}/reprocess:
+    post:
+      operationId: adminReprocessImport
+      responses:
+        '200':
+          description: success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReprocessResponse'
+  /admin/billing/subscriptions:
+    get:
+      operationId: adminBillingSubscriptions
+      responses:
+        '200':
+          description: success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BillingEventListResponse'
+  /admin/billing/webhooks:
+    get:
+      operationId: adminBillingWebhooks
+      responses:
+        '200':
+          description: success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BillingEventListResponse'
+  /admin/billing/webhooks/{event_id}/reprocess:
+    post:
+      operationId: adminBillingReprocessWebhook
+      responses:
+        '200':
+          description: success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MessageResponse'
+components:
+  schemas:
+    HealthResponse:
+      type: object
+      properties:
+        status:
+          type: string
+    AuthResponse:
+      type: object
+      properties:
+        access_token:
+          type: string
+        token_type:
+          type: string
+        user:
+          $ref: '#/components/schemas/UserSummary'
+    UserSummary:
+      type: object
+      properties:
+        id:
+          type: string
+        tenant_id:
+          type: string
+        email:
+          type: string
+        full_name:
+          type: string
+        role:
+          type: string
+    CurrentUserResponse:
+      type: object
+      properties:
+        user:
+          $ref: '#/components/schemas/UserSummary'
+    MessageResponse:
+      type: object
+      properties:
+        message:
+          type: string
+    AdminOverviewResponse:
+      type: object
+      properties:
+        users:
+          type: integer
+        tenants:
+          type: integer
+        active_sessions:
+          type: integer
+        imports_pending:
+          type: integer
+    PresignResponse:
+      type: object
+      properties:
+        url:
+          type: string
+        key:
+          type: string
+        expires_in:
+          type: integer
+    StatementImportSummary:
+      type: object
+      properties:
+        id:
+          type: string
+        tenant_id:
+          type: string
+        user_id:
+          type: string
+        status:
+          type: string
+        s3_key:
+          type: string
+        file_hash:
+          type: string
+        logs:
+          type: array
+          items:
+            type: string
+        method:
+          type: string
+        error_message:
+          type: string
+    StatementImportListResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/StatementImportSummary'
+    RawTransactionItem:
+      type: object
+      properties:
+        id:
+          type: string
+        import_id:
+          type: string
+          nullable: true
+        date:
+          type: string
+        description:
+          type: string
+        amount:
+          type: string
+        type:
+          type: string
+        status:
+          type: string
+        category_id:
+          type: string
+          nullable: true
+        category_name:
+          type: string
+          nullable: true
+    RawTransactionListResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/RawTransactionItem'
+    SaveClassifiedResponse:
+      type: object
+      properties:
+        saved:
+          type: integer
+    CategoryItem:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        type:
+          type: string
+        created_at:
+          type: string
+    CategoryListResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/CategoryItem'
+    RuleItem:
+      type: object
+      properties:
+        id:
+          type: string
+        priority:
+          type: integer
+        enabled:
+          type: boolean
+        conditions_json:
+          type: object
+          additionalProperties: true
+        action_json:
+          type: object
+          additionalProperties: true
+        created_at:
+          type: string
+        updated_at:
+          type: string
+    RuleListResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/RuleItem'
+    RuleImpactResponse:
+      type: object
+      properties:
+        affected_count:
+          type: integer
+    ApplyRulesResponse:
+      type: object
+      properties:
+        checked:
+          type: integer
+        classified:
+          type: integer
+    TransactionItem:
+      type: object
+      properties:
+        id:
+          type: string
+        date:
+          type: string
+        description:
+          type: string
+        amount:
+          type: string
+        type:
+          type: string
+        category_id:
+          type: string
+          nullable: true
+        category_name:
+          type: string
+          nullable: true
+        account_id:
+          type: string
+          nullable: true
+        bank_name:
+          type: string
+          nullable: true
+        account_masked:
+          type: string
+          nullable: true
+        source:
+          type: string
+        created_at:
+          type: string
+    TransactionListResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/TransactionItem'
+    LedgerDayItem:
+      type: object
+      properties:
+        date:
+          type: string
+        bank_or_account:
+          type: string
+          nullable: true
+        previous_balance:
+          type: string
+        total_in:
+          type: string
+        total_out:
+          type: string
+        movement:
+          type: string
+        current_balance:
+          type: string
+        entries:
+          type: array
+          items:
+            $ref: '#/components/schemas/TransactionItem'
+    LedgerDailyResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/LedgerDayItem'
+    InOutSummary:
+      type: object
+      properties:
+        period_label:
+          type: string
+        total_in:
+          type: string
+        total_out:
+          type: string
+    BalancePoint:
+      type: object
+      properties:
+        date:
+          type: string
+        balance:
+          type: string
+    CategoryBreakdownItem:
+      type: object
+      properties:
+        category_id:
+          type: string
+          nullable: true
+        category_name:
+          type: string
+        total:
+          type: string
+        absolute_total:
+          type: string
+    TopItem:
+      type: object
+      properties:
+        label:
+          type: string
+        total:
+          type: string
+    AnalyticsResponse:
+      type: object
+      properties:
+        monthly:
+          $ref: '#/components/schemas/InOutSummary'
+        yearly:
+          $ref: '#/components/schemas/InOutSummary'
+        balance_evolution:
+          type: array
+          items:
+            $ref: '#/components/schemas/BalancePoint'
+        category_breakdown:
+          type: array
+          items:
+            $ref: '#/components/schemas/CategoryBreakdownItem'
+        top_expenses:
+          type: array
+          items:
+            $ref: '#/components/schemas/TopItem'
+        top_incomes:
+          type: array
+          items:
+            $ref: '#/components/schemas/TopItem'
+    PlanLimits:
+      type: object
+      properties:
+        imports_per_month:
+          type: integer
+        max_accounts:
+          type: integer
+        max_rules:
+          type: integer
+        pro_mei:
+          type: boolean
+    UsageSnapshot:
+      type: object
+      properties:
+        imports_this_month:
+          type: integer
+        rules_count:
+          type: integer
+        accounts_count:
+          type: integer
+    PlanInfo:
+      type: object
+      properties:
+        code:
+          type: string
+        name:
+          type: string
+        price_monthly:
+          type: string
+        limits:
+          $ref: '#/components/schemas/PlanLimits'
+    PlanListResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/PlanInfo'
+    SubscriptionSummary:
+      type: object
+      properties:
+        plan_code:
+          type: string
+        status:
+          type: string
+        mercadopago_subscription_id:
+          type: string
+          nullable: true
+        current_period_start:
+          type: string
+          nullable: true
+        current_period_end:
+          type: string
+          nullable: true
+        grace_until:
+          type: string
+          nullable: true
+        history_access_until:
+          type: string
+          nullable: true
+        can_create_imports:
+          type: boolean
+        limits:
+          $ref: '#/components/schemas/PlanLimits'
+        usage:
+          $ref: '#/components/schemas/UsageSnapshot'
+    BillingOverviewResponse:
+      type: object
+      properties:
+        subscription:
+          $ref: '#/components/schemas/SubscriptionSummary'
+        plans:
+          type: array
+          items:
+            $ref: '#/components/schemas/PlanInfo'
+    BillingCheckoutResponse:
+      type: object
+      properties:
+        checkout_url:
+          type: string
+        subscription:
+          $ref: '#/components/schemas/SubscriptionSummary'
+    BillingEventItem:
+      type: object
+      properties:
+        id:
+          type: string
+        external_event_id:
+          type: string
+        event_type:
+          type: string
+        status:
+          type: string
+        error_message:
+          type: string
+          nullable: true
+        processed_at:
+          type: string
+          nullable: true
+        reprocess_count:
+          type: integer
+        created_at:
+          type: string
+    BillingEventListResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/BillingEventItem'
+    CounterpartyItem:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        type:
+          type: string
+        document:
+          type: string
+          nullable: true
+        created_at:
+          type: string
+    CounterpartyListResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/CounterpartyItem'
+    CostCenterItem:
+      type: object
+      properties:
+        id:
+          type: string
+        code:
+          type: string
+        name:
+          type: string
+        active:
+          type: boolean
+        created_at:
+          type: string
+    CostCenterListResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/CostCenterItem'
+    MonthlyReportItem:
+      type: object
+      properties:
+        month:
+          type: string
+        total_in:
+          type: string
+        total_out:
+          type: string
+        net:
+          type: string
+        revenue:
+          type: string
+    MonthlyReportResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/MonthlyReportItem'
+    ProCounterpartyReportItem:
+      type: object
+      properties:
+        counterparty_id:
+          type: string
+        counterparty_name:
+          type: string
+        entries:
+          type: integer
+        total:
+          type: string
+    ProCounterpartyReportResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProCounterpartyReportItem'
+    ProCostCenterReportItem:
+      type: object
+      properties:
+        cost_center_id:
+          type: string
+        code:
+          type: string
+        name:
+          type: string
+        entries:
+          type: integer
+        total:
+          type: string
+    ProCostCenterReportResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProCostCenterReportItem'
+    ReprocessResponse:
+      type: object
+      properties:
+        message:
+          type: string
+        import_id:
+          type: string
